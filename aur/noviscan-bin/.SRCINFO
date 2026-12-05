@@ -1,0 +1,26 @@
+pkgbase = noviscan-bin
+	pkgdesc = Alerts on unknown faces from your IP cameras. Nothing leaves your computer
+	pkgver = 1.0.4
+	pkgrel = 1
+	url = https://noviscan.app/
+	arch = x86_64
+	license = LicenseRef-Noviscan-EULA
+	depends = glibc
+	depends = gcc-libs
+	depends = libglvnd
+	depends = glib2
+	depends = gtk3
+	depends = cairo
+	depends = gobject-introspection-runtime
+	depends = webkit2gtk-4.1
+	optdepends = gnome-keyring: store secrets in the GNOME keyring
+	optdepends = kwallet: store secrets in KWallet
+	provides = noviscan
+	conflicts = noviscan
+	noextract = noviscan_1.0.4_amd64.deb
+	options = !strip
+	options = !debug
+	source = noviscan_1.0.4_amd64.deb::https://apt.noviscan.net/pool/main/n/noviscan/noviscan_1.0.4_amd64.deb
+	sha256sums = 88cbf58ab5d470d12742dd168ecdeb217b01a5463a65602b1603c5a2aa84641e
+
+pkgname = noviscan-bin
