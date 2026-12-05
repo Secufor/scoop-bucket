@@ -1,0 +1,44 @@
+{
+    "version": "1.0.4",
+    "description": "Alerts on unknown faces from your IP cameras. Nothing leaves your computer.",
+    "homepage": "https://noviscan.app/",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://noviscan.app/"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Secufor/noviscan/releases/download/desktop-1.0.4-20261126145716.99f2098/NoviscanSetup-1.0.4%2B20261126145716.99f2098.exe#/NoviscanSetup.exe",
+            "hash": "eb2f7bc3c67848b324c601320658620f3cfa7542de6e284aca8fc8e237498810"
+        }
+    },
+    "installer": {
+        "script": [
+            "$proc = Start-Process -FilePath \"$dir\\NoviscanSetup.exe\" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Verb RunAs -Wait -PassThru",
+            "if ($proc.ExitCode -ne 0) { throw \"Noviscan setup failed with exit code $($proc.ExitCode)\" }",
+            "Remove-Item \"$dir\\NoviscanSetup.exe\""
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$key = 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{7B3A5C4E-2D91-4F86-9A17-5E0C8B6D3F42}_is1'",
+            "if (Test-Path $key) {",
+            "    $unins = (Get-ItemProperty $key).UninstallString.Trim('\"')",
+            "    Start-Process -FilePath $unins -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Verb RunAs -Wait",
+            "}"
+        ]
+    },
+    "notes": "Noviscan is installed machine-wide by its own setup (administrator rights required). Update with 'scoop update noviscan'.",
+    "checkver": {
+        "url": "https://api.github.com/repos/Secufor/noviscan/releases/latest",
+        "regex": "download/(?<tag>desktop-(?<ver>[\\d.]+)-(?<build>[\\w.]+))/NoviscanSetup-",
+        "replace": "${ver}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Secufor/noviscan/releases/download/$matchTag/NoviscanSetup-$version%2B$matchBuild.exe#/NoviscanSetup.exe"
+            }
+        }
+    }
+}

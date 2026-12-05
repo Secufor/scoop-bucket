@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>noviscan</id>
+    <version>1.0.4</version>
+    <title>Noviscan</title>
+    <authors>Secufor</authors>
+    <owners>Secufor</owners>
+    <projectUrl>https://noviscan.app/</projectUrl>
+    <iconUrl>https://noviscan.app/apple-touch-icon.png</iconUrl>
+    <licenseUrl>https://noviscan.app/</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <packageSourceUrl>https://github.com/Secufor/scoop-bucket/tree/main/chocolatey/noviscan</packageSourceUrl>
+    <docsUrl>https://noviscan.app/</docsUrl>
+    <tags>face-recognition ip-camera rtsp onvif video-surveillance intruder-detection security-camera</tags>
+    <summary>Alerts on unknown faces from your IP cameras. Nothing leaves your computer.</summary>
+    <description>Noviscan watches the IP cameras you already own and alerts you when a face it does not know appears. Recognition runs on your computer: no image is sent to a cloud service.
+
+This package runs the official Noviscan installer silently (machine-wide install, administrator rights required).</description>
+    <releaseNotes>https://github.com/Secufor/noviscan/releases</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
